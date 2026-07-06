@@ -850,7 +850,10 @@ export interface PromptOptions {
 	/** Skip pre-send compaction checks for this prompt (internal use for maintenance flows). */
 	skipCompactionCheck?: boolean;
 	/** Sampling-temperature override for this single prompt, overriding the session
-	 *  temperature for one call only (a literal 0 is honored). Absent = session temperature. */
+	 *  temperature for one call only (a literal 0 is honored). Absent = session temperature.
+	 *  Applies to prompts that start a run; a prompt queued while the session is already
+	 *  streaming (`streamingBehavior`) does not carry the override (same limitation as
+	 *  `toolChoice` on that path). */
 	temperature?: number;
 }
 
